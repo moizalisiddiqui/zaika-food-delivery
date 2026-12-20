@@ -1,0 +1,17 @@
+{
+  "name": "zaika-food-delivery",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "server": "npm start --prefix server",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "build": "npm run build --prefix client",
+    "release": "python scripts/build-release.py"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
